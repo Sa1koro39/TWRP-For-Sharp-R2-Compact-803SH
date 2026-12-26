@@ -1,6 +1,6 @@
 # 让 `/data` 可读：在 vendor 里关闭 FBE（已实测流程）
 
-> 适用：Sharp AQUOS R2 compact 803SH / MikuUI 17（Android 12 基底）
+> 适用：Sharp AQUOS R2 compact 803SH / MikuUI 17（Android 17 基底）
 > 结果：`ro.crypto.state=unsupported`，Android 与 TWRP 双向读写 `/sdcard` 正常
 > 代价：失去静态加密（完全可逆，见末尾）
 

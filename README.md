@@ -4,7 +4,7 @@
 
 - TWRP 版本：**3.7.0_11-0**
 - 移植来源：**OnePlus 6（`enchilada`）官方 TWRP 3.7.0_11-0**（Android 11 / sdk30 分支）的独立 ramdisk 与 recovery 二进制，配本机 kernel / dtbo 重新打包
-- 运行系统：MikuUI 17（Android 12 基底），bootloader 已解锁
+- 运行系统：MikuUI 17（Android 17 基底），bootloader 已解锁
 - 实测可用能力：进入 TWRP、触摸与显示正常、可挂载并读写 **a 槽**的 super 动态分区、可在 b 槽运行而完全不动 a 槽
 
 > ## ⚠️ 项目状态：设备已报废，仓库为存档
