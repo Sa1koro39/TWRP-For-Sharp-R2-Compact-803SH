@@ -1,0 +1,44 @@
+# TWRP partition flags for Sharp AQUOS R2 compact (Pucci / 803SH)
+#
+# Format: <mount point> <fstype> <device> [device2] flags=...
+#
+# system/system_ext/product/odm/vendor are logical partitions inside the
+# retrofitted super (odm+product+system+vendor). The "logical" flag makes TWRP
+# resolve them through liblp/dm before mounting; the device path below is only
+# used as a placeholder.
+
+/boot           emmc    /dev/block/by-name/boot        flags=slotselect;display="Boot";backup=1
+/dtbo           emmc    /dev/block/by-name/dtbo        flags=slotselect;display="DTBO";backup=1
+/vbmeta         emmc    /dev/block/by-name/vbmeta      flags=slotselect;display="VBMeta";backup=1
+
+/system_root    ext4    /dev/block/bootdevice/by-name/system      flags=slotselect;logical;display="System"
+/system_ext     ext4    /dev/block/bootdevice/by-name/system_ext  flags=slotselect;logical;display="System_ext"
+/product        ext4    /dev/block/bootdevice/by-name/product     flags=slotselect;logical;display="Product"
+/odm            ext4    /dev/block/bootdevice/by-name/odm         flags=slotselect;logical;display="ODM"
+/vendor         ext4    /dev/block/bootdevice/by-name/vendor      flags=slotselect;logical;display="Vendor"
+
+/data           ext4    /dev/block/by-name/userdata    flags=display="Data"
+/metadata       ext4    /dev/block/by-name/logdump     flags=display="Metadata";mounttodecrypt;backup=1
+/persist        ext4    /dev/block/by-name/persist     flags=display="Persist";backup=1
+
+# Qualcomm firmware / radio
+/firmware       vfat    /dev/block/by-name/modem       flags=slotselect;display="Firmware";mounttodecrypt;fsflags=ro
+/modem          emmc    /dev/block/by-name/modem       flags=slotselect;display="Modem";backup=1
+/bluetooth      emmc    /dev/block/by-name/bluetooth   flags=slotselect;backup=1;subpartitionof=/modem
+/dsp            emmc    /dev/block/by-name/dsp         flags=slotselect;backup=1;subpartitionof=/modem
+
+# Modem EFS
+/efs1           emmc    /dev/block/by-name/modemst1    flags=backup=1;display="EFS"
+/efs2           emmc    /dev/block/by-name/modemst2    flags=backup=1;subpartitionof=/efs1
+/efsc           emmc    /dev/block/by-name/fsc         flags=backup=1;subpartitionof=/efs1
+/efsg           emmc    /dev/block/by-name/fsg         flags=backup=1;subpartitionof=/efs1
+
+# Misc Sharp specific partitions
+/misc           emmc    /dev/block/by-name/misc
+/fota           ext4    /dev/block/by-name/fotadata    flags=display="Fota";backup=1
+/carrier        ext4    /dev/block/by-name/chameleon   flags=display="Carrier"
+/durable        ext4    /dev/block/by-name/durable     flags=display="Durable"
+/tombstones     ext4    /dev/block/by-name/tombstones  flags=display="Tombstones"
+
+# Removable storage
+/usbstorage     auto    /dev/block/sdg1    /dev/block/sdg    flags=fsflags=utf8;display="USB Storage";storage;removable
