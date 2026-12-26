@@ -210,7 +210,34 @@ python3 verify.py twrp-slotb.img          # 校验 b 槽特征 + cmdline 槽身�
 
 ---
 
-## 10. 结语
+## 10. 致谢 / Credits
+
+只列 GitHub ID 与主页，不臆造姓名。
+
+### 解锁 Bootloader
+
+- [Ruyue-Kinsenka](https://github.com/Ruyue-Kinsenka) —— Unlockable ABL。本机刷入的 `abl-unlock.img` 出自其仓库的 `assets/`。
+- [hsh114514](https://github.com/hsh114514) —— GhostLock（CVE-2026-43499）的 4.9 内核适配。属于解锁链的前置环节：拿不到临时 root 就写不了 `shdiag` 标记，进不了 EDL。
+
+### 工具与上游项目
+
+- [Daniel224455 / Daniel Grobert](https://github.com/Daniel224455) —— Katana（CVE-2021-30327 的 SDM845 实现）与 sdm845-payloads。真名出自 `katana.py` 的 SPDX 版权头。
+- [bkerler](https://github.com/bkerler) —— `edl`，Firehose 客户端；本项目的 EDL 读写全部由它执行。
+- [transaero21](https://gist.github.com/transaero21/2c36a23a6d845a0af90d958070b43a19) —— OTA 列表，解锁前定位最新固件用的数据源。
+- [Team Win Recovery Project](https://github.com/TeamWin) —— TWRP 本体。
+- OnePlus 6（`enchilada`）官方 TWRP 3.7.0_11-0 —— 本镜像的 ramdisk 与 recovery 二进制基底。
+
+### 其它
+
+- DeepSeek V4.1 Flash —— 解锁流程文档与部分移植文档的撰写辅助（LLM，非开发者）。
+
+### 出处与更正
+
+以上署名取自 TM1607 上 `sharp-pucci-unlock-master/README.md` 的 `## Credits`（2026-12-20 07:25:37 +0800，5,923 B，sha256 `88f81f34…`）。除 Daniel Grobert 外均只有 GitHub ID，未附真实姓名，也未找到论坛 / Telegram 的原始发布帖。署名有误或需要补充请开 issue。
+
+---
+
+## 11. 结语
 
 这份移植的核心结论其实只有三条：
 
