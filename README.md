@@ -231,9 +231,7 @@ python3 verify.py twrp-slotb.img          # 校验 b 槽特征 + cmdline 槽身�
 
 - DeepSeek V4.1 Flash —— 解锁流程文档与部分移植文档的撰写辅助（LLM，非开发者）。
 
-### 出处与更正
-
-以上署名取自 TM1607 上 `sharp-pucci-unlock-master/README.md` 的 `## Credits`（2026-12-20 07:25:37 +0800，5,923 B，sha256 `88f81f34…`）。除 Daniel Grobert 外均只有 GitHub ID，未附真实姓名，也未找到论坛 / Telegram 的原始发布帖。署名有误或需要补充请开 issue。
+感谢以上开发者的付出，没有他们的努力，也许这台手机还需要通过传统的拆机方式来解锁bl开始玩机之旅，他（她）们是最值得尊重，感谢的开发者！
 
 ---
 
